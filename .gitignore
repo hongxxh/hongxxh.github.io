@@ -3,5 +3,8 @@ Thumbs.db
 db.json
 *.log
 node_modules/
-public/
+# public/ 是 Astro 静态资源源目录，必须提交；dist/ 才是构建产物
+dist/
+.astro/
 .deploy*/
+.workbuddy/

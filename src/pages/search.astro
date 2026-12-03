@@ -1,0 +1,22 @@
+---
+import PageLayout from "@/layouts/Base.astro";
+
+const meta = {
+	description: "全文搜索所有文章",
+	title: "搜索",
+};
+---
+
+<PageLayout meta={meta}>
+	<h1 class="title mb-6">搜索</h1>
+	<link href="/pagefind/pagefind-ui.css" rel="stylesheet" />
+	<div class="bg-surface border-border rounded-lg border p-4 sm:p-6" id="search"></div>
+	<script is:inline src="/pagefind/pagefind-ui.js"></script>
+	<script is:inline>
+		window.addEventListener("DOMContentLoaded", () => {
+			if (typeof window.PagefindUI === "function") {
+				new window.PagefindUI({ element: "#search", showImages: false, showSubResults: true });
+			}
+		});
+	</script>
+</PageLayout>

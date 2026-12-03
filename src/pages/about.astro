@@ -1,0 +1,16 @@
+---
+import PageLayout from "@/layouts/Base.astro";
+
+const meta = {
+	description: "hong 的个人博客，主要涉及编程与个人爱好",
+	title: "关于",
+};
+---
+
+<PageLayout meta={meta}>
+	<h1 class="title mb-12">关于</h1>
+	<div class="prose prose-sm prose-cactus max-w-none">
+		<p>hong 的个人博客，主要涉及编程与个人爱好。</p>
+		<p>基于 <a class="cactus-link inline-block" href="https://github.com/chrismwilliams/astro-theme-cactus" rel="noreferrer" target="_blank">Astro Cactus</a> 主题构建。</p>
+	</div>
+</PageLayout>

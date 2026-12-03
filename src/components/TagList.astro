@@ -1,0 +1,24 @@
+---
+interface Props {
+	tags: [string, number][];
+}
+
+const { tags } = Astro.props;
+---
+
+<ul class="flex flex-wrap gap-2">
+	{
+		tags.map(([tag, count]) => (
+			<li>
+				<a
+					class="bg-quote/5 text-quote hover:bg-accent hover:text-surface inline-flex items-center gap-1 rounded-full px-3 py-1 text-sm transition-colors"
+					href={`/tags/${tag}/`}
+					title={`查看标签 ${tag} 下的文章`}
+				>
+					# {tag}
+					<span class="text-muted text-xs">{count}</span>
+				</a>
+			</li>
+		))
+	}
+</ul>

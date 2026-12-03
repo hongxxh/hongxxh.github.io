@@ -1,32 +1,53 @@
 {
-  "name": "hong-blog",
-  "version": "0.0.0",
-  "private": true,
-  "hexo": {
-    "version": "7.3.0"
-  },
-  "dependencies": {
-    "gitment": "^0.0.3",
-    "hexo": "^7.3.0",
-    "hexo-asset-image": "^1.0.0",
-    "hexo-deployer-git": "^4.0.0",
-    "hexo-generator-archive": "^2.0.0",
-    "hexo-generator-baidu-sitemap": "^0.1.9",
-    "hexo-generator-category": "^2.0.0",
-    "hexo-generator-index": "^4.0.0",
-    "hexo-generator-json-content": "^4.2.3",
-    "hexo-generator-searchdb": "^1.4.1",
-    "hexo-generator-sitemap": "^3.0.1",
-    "hexo-generator-tag": "^2.0.0",
-    "hexo-math": "^5.0.0",
-    "hexo-renderer-ejs": "^2.0.0",
-    "hexo-renderer-marked": "^6.3.0",
-    "hexo-renderer-stylus": "^3.0.1",
-    "hexo-server": "^3.0.0",
-    "hexo-wordcount": "^6.0.1"
-  },
-  "devDependencies": {
-    "@eslint/markdown": "^6.2.1",
-    "eslint": "^9.14.0"
-  }
+	"name": "evergreen-blog",
+	"type": "module",
+	"version": "1.0.0",
+	"private": true,
+	"scripts": {
+		"dev": "astro dev",
+		"start": "astro dev",
+		"build": "astro build",
+		"postbuild": "pagefind --site dist",
+		"preview": "astro preview"
+	},
+	"dependencies": {
+		"@astrojs/markdown-satteri": "^0.4.1",
+		"@astrojs/mdx": "8.0.1",
+		"@astrojs/rss": "4.0.19",
+		"@astrojs/sitemap": "3.7.4",
+		"@pagefind/component-ui": "^1.5.2",
+		"@tailwindcss/vite": "4.3.3",
+		"astro": "7.3.2",
+		"astro-expressive-code": "^0.44.2",
+		"astro-icon": "^1.2.0",
+		"astro-robots-txt": "^1.0.0",
+		"astro-webmanifest": "^1.0.0",
+		"cssnano": "^9.0.4",
+		"hastscript": "^9.0.0",
+		"katex": "^0.19.1",
+		"mdast-util-directive": "^3.0.0",
+		"mdast-util-to-hast": "^13.2.1",
+		"mdast-util-to-markdown": "^2.1.2",
+		"mdast-util-to-string": "^4.0.0",
+		"rehype-katex": "^7.0.1",
+		"remark-math": "^6.0.0",
+		"satori": "0.33.4",
+		"satori-html": "^0.3.2",
+		"satteri": "^0.10.5",
+		"sharp": "^0.35.4",
+		"tailwindcss": "^4.3.3"
+	},
+	"overrides": {
+		"astro-webmanifest": {
+			"sharp": "$sharp"
+		}
+	},
+	"devDependencies": {
+		"@iconify-json/mdi": "^1.2.2",
+		"@tailwindcss/typography": "^0.5.20",
+		"@types/node": "^26.5.1",
+		"pagefind": "^1.5.2",
+		"reading-time": "^1.5.0",
+		"typescript": "^6.0.3"
+	}
 }

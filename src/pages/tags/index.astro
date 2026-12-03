@@ -1,0 +1,18 @@
+---
+import { getAllPosts, getUniqueTagsWithCount } from "@/data/post";
+import PageLayout from "@/layouts/Base.astro";
+import TagList from "@/components/TagList.astro";
+
+const allPosts = await getAllPosts();
+const allTags = getUniqueTagsWithCount(allPosts);
+
+const meta = {
+	description: "所有文章的标签列表",
+	title: "标签",
+};
+---
+
+<PageLayout meta={meta}>
+	<h1 class="title mb-6">标签</h1>
+	<TagList tags={allTags} />
+</PageLayout>

@@ -1,0 +1,157 @@
+@layer theme, base, pagefind, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "katex/dist/katex.min.css";
+
+/* tailwind to ignore satori generated og-image */
+@source not "../pages/og-image";
+/* config for tailwindcss-typography plugin */
+@config "../../tailwind.config.ts";
+@import "./typography.css";
+
+/* use a selector-based strategy for dark mode */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* register custom colour properties */
+@property --color-global-bg {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: #f5f8f5;
+}
+@property --color-surface {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: #ffffff;
+}
+@property --color-global-text {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: #263b32;
+}
+@property --color-muted {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: #789087;
+}
+@property --color-border {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: #e2ebe4;
+}
+@property --color-link {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: #4c91a0;
+}
+@property --color-accent {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: #327a60;
+}
+@property --color-accent-2 {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: #263b32;
+}
+@property --color-quote {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: #327a60;
+}
+
+/* you could refactor below to use light-dark(), depending on your target audience */
+@theme {
+	/* Background 页面背景 */
+	--color-global-bg: #f5f8f5;
+	/* Surface 卡片 */
+	--color-surface: #ffffff;
+	/* Text 正文 */
+	--color-global-text: #263b32;
+	/* Muted 次级文字 */
+	--color-muted: #789087;
+	/* Border 分割线 */
+	--color-border: #e2ebe4;
+	/* Secondary 蓝绿色辅助色（链接） */
+	--color-link: #4c91a0;
+	/* Primary 主色、按钮 */
+	--color-accent: #327a60;
+	/* 标题/强调文字 */
+	--color-accent-2: #263b32;
+	/* 引用与标签（Primary Light 背景由 bg-quote/5 生成） */
+	--color-quote: #327a60;
+}
+
+@layer base {
+	html {
+		color-scheme: light dark;
+		accent-color: var(--color-accent);
+		scrollbar-gutter: stable;
+
+		&[data-theme="light"] {
+			color-scheme: light;
+		}
+
+		&[data-theme="dark"] {
+			color-scheme: dark;
+			--color-global-bg: #121c19;
+			--color-surface: #1c2924;
+			--color-global-text: #dce9e0;
+			--color-muted: #8fa79b;
+			--color-border: #30443a;
+			--color-link: #75b8c2;
+			--color-accent: #78b99a;
+			--color-accent-2: #dce9e0;
+			--color-quote: #78b99a;
+		}
+
+		--color-mode-transition-duration: 300ms;
+		--color-mode-transition-easing: ease-in-out;
+
+		transition:
+			--color-global-bg var(--color-mode-transition-duration) var(--color-mode-transition-easing),
+			--color-surface var(--color-mode-transition-duration) var(--color-mode-transition-easing),
+			--color-global-text var(--color-mode-transition-duration) var(--color-mode-transition-easing),
+			--color-muted var(--color-mode-transition-duration) var(--color-mode-transition-easing),
+			--color-border var(--color-mode-transition-duration) var(--color-mode-transition-easing),
+			--color-link var(--color-mode-transition-duration) var(--color-mode-transition-easing),
+			--color-accent var(--color-mode-transition-duration) var(--color-mode-transition-easing),
+			--color-accent-2 var(--color-mode-transition-duration) var(--color-mode-transition-easing),
+			--color-quote var(--color-mode-transition-duration) var(--color-mode-transition-easing);
+	}
+
+	:target {
+		scroll-margin-block: 5ex;
+	}
+
+	@view-transition {
+		navigation: auto;
+	}
+
+	/* Astro image responsive styles, modified from -> https://docs.astro.build/en/guides/images/#responsive-image-styles */
+	:where([data-astro-image]) {
+		object-fit: var(--fit);
+		object-position: var(--pos);
+	}
+	[data-astro-image="full-width"] {
+		width: 100%;
+	}
+	[data-astro-image="constrained"] {
+		max-width: 100%;
+	}
+}
+
+@layer components {
+	@import "./components/admonition.css";
+	@import "./components/github-card.css";
+
+	.cactus-link {
+		@apply hover:decoration-link underline underline-offset-2 hover:decoration-2;
+	}
+
+	.title {
+		@apply text-accent-2 text-2xl font-semibold;
+	}
+}
+
