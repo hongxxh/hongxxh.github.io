@@ -19,8 +19,16 @@ export const siteConfig: SiteConfig = {
 	lang: "zh-CN",
 	// Meta property, found in src/components/BaseHead.astro L:42
   ogLocale: "zh_CN",
-  // Determines whether to show the logo in the templates header
+	// Determines whether to show the logo in the templates header
 	showLogo: true,
+	// GitHub Issues 评论（utterances）：每篇文章对应仓库里的一个 issue
+	comments: {
+		repo: "hongxxh/hongxxh.github.io",
+		issueTerm: "pathname",
+		label: "utterances",
+		theme: "github-light",
+		darkTheme: "github-dark",
+	},
 	// Date.prototype.toLocaleDateString() parameters, found in src/utils/date.ts.
 	date: {
 		options: {

@@ -1,0 +1,71 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+import { siteConfig } from "@/site.config";
+
+interface Props {
+	post: CollectionEntry<"post">;
+}
+
+const { post } = Astro.props;
+const comments = siteConfig.comments;
+const issueNumber = post.data.issue;
+const issuesUrl = comments
+	? `https://github.com/${comments.repo}/issues${issueNumber ? `/${issueNumber}` : ""}`
+	: undefined;
+---
+
+{
+	comments && (
+		<>
+			<hr class="border-solid" />
+			<h2 class="mb-8 before:hidden">评论</h2>
+			<div
+				id="utterances"
+				class="not-prose"
+				data-repo={comments.repo}
+				data-issue-number={issueNumber}
+				data-issue-term={issueNumber ? undefined : (comments.issueTerm ?? "pathname")}
+				data-label={comments.label ?? "utterances"}
+				data-theme-light={comments.theme ?? "github-light"}
+				data-theme-dark={comments.darkTheme ?? "github-dark"}
+			/>
+			<p class="mt-8">
+				评论由{" "}
+				<a href={issuesUrl} rel="noreferrer" target="_blank">
+					GitHub Issues
+				</a>{" "}
+				驱动，发表评论需要 GitHub 账号
+			</p>
+			<script is:inline>
+				(() => {
+					const container = document.getElementById("utterances");
+					if (!container) return;
+
+					const themeFor = (mode) =>
+						mode === "dark" ? container.dataset.themeDark : container.dataset.themeLight;
+
+					function load(mode) {
+						container.replaceChildren();
+						const script = document.createElement("script");
+						script.src = "https://utteranc.es/client.js";
+						script.async = true;
+						script.crossOrigin = "anonymous";
+						script.setAttribute("repo", container.dataset.repo);
+						if (container.dataset.issueNumber) {
+							script.setAttribute("issue-number", container.dataset.issueNumber);
+						} else {
+							script.setAttribute("issue-term", container.dataset.issueTerm);
+						}
+						script.setAttribute("label", container.dataset.label);
+						script.setAttribute("theme", themeFor(mode));
+						container.appendChild(script);
+					}
+
+					load(document.documentElement.dataset.theme);
+					document.addEventListener("theme-change", (event) => load(event.detail.theme));
+				})();
+			</script>
+		</>
+	)
+}

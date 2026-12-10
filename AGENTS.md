@@ -29,6 +29,7 @@ tags:                      # 可选，会自动去重转小写
   - JavaScript
 # draft: true              # 可选，草稿不发布
 # pinned: true             # 可选，置顶（最多 3 篇）
+# issue: 42                # 可选，评论对应的 GitHub issue 编号；不填按文章路径自动匹配
 ---
 ```
 

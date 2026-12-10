@@ -35,6 +35,8 @@ const post = defineCollection({
 				.optional()
 				.transform((str) => (str ? new Date(str) : undefined)),
 			pinned: z.boolean().default(false),
+			// 指定评论使用的 GitHub issue 编号；不填则按路径自动匹配
+			issue: z.number().int().positive().optional(),
 		}),
 });
 
