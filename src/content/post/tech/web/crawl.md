@@ -1,6 +1,6 @@
 ---
 title: "python 爬取静态页面"
-description: "暂无摘要"
+description: "用 Python 写静态网页爬虫：requests 加 BeautifulSoup 抓取指定内容并沿链接继续爬取，再用 Playwright 应对 JS 渲染页面，附限速与反爬对策。"
 publishDate: 2025-05-25
 tags: ["python"]
 ---

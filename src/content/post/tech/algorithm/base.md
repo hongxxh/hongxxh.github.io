@@ -1,6 +1,6 @@
 ---
 title: "基础类算法"
-description: "暂无摘要"
+description: "梳理常见基础算法：十种排序算法的思路与复杂度、BF/RK/BM/KMP 字符串匹配，以及二分查找的原理与 JS 实现。"
 publishDate: 2024-11-06
 tags: ["computer"]
 ---

@@ -1,6 +1,6 @@
 ---
 title: "鸿蒙系统开发语言"
-description: "暂无摘要"
+description: "以 HarmonyOS NEXT 与 ArkTS 为起点，比较 ArkTS、Kotlin、Swift 的 UI 写法与生态，并总结鸿蒙开发现状与 H5 混合实践建议。"
 publishDate: 2024-11-14
 tags: ["programming"]
 ---

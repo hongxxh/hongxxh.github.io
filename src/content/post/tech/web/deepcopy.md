@@ -1,8 +1,8 @@
 ---
 title: "深拷贝"
-description: "暂无摘要"
+description: "从浅拷贝与深拷贝的区别出发，梳理 JSON、structuredClone、MessageChannel 与 Lodash 等方案的局限，以及循环引用和 Set、Map、Symbol 等类型的处理思路。"
 publishDate: 2025-02-21
-tags: []
+tags: ["JavaScript"]
 ---
 
 浅拷贝（Shallow Copy）：拷贝对象的第一层属性，但如果属性是引用类型（如对象、数组），拷贝的只是其引用地址。

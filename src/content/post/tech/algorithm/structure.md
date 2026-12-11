@@ -1,6 +1,6 @@
 ---
 title: "数据结构"
-description: "暂无摘要"
+description: "从数组、栈、队列、链表到树、图、散列表与堆，梳理常见数据结构的特点、遍历方式与 JS 实现。"
 publishDate: 2024-11-07
 tags: ["computer", ]
 ---

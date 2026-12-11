@@ -1,15 +1,15 @@
 ---
 title: "《深入理解 React 技术栈》 - 笔记"
-description: "暂无摘要"
+description: "《深入理解 React 技术栈》读书笔记：涵盖组件创建与通信、Virtual DOM 与 diff、合成事件、生命周期和 CSS Modules 等要点。"
 publishDate: 2019-08-30
-tags: ["React", "JavaScript", "web"]
+tags: ["React", "JavaScript"]
 ---
 
 ### W3C 的模板规范 Web Components
 
 REACT 的三种创建实例方法：
 
-1. `React.createClass` 最古老，兼容性最好 <br>
+1. `React.createClass` 最古老，兼容性最好
 2. ES6 classes。`class xx extends Component{...}`
 3. 无状态函数 `function xx(){}` 。在适合的情况下，都应该且必须使用无状态组件。无状态组件不像上述两种方法在调用时会创建新实例，它创建时始终保持了一个实例（没有生命周期方法，当然，Recompose 可以通过添加状态，生命周期方法，上下文等来增强函数组件），避免了不必要的检查和内存分配，做到了内部优化。
    React 中，数据都是自顶向下单向流动的，即从父组件到子组件。通过 props 传递。组件的 props 可以传递节点。React 有一个重要的内置 prop —children，即组件的子组件集合。

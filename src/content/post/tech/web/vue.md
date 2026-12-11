@@ -1,8 +1,8 @@
 ---
 title: "Vue 使用过程中遇到的坑"
-description: "暂无摘要"
+description: "记录 Vue 中两个 v-if 表单共享校验规则时提示串位的问题，用加 key 打破就地复用，并解释其成因。"
 publishDate: 2020-03-12
-tags: ["Vue", "JavaScript", "web"]
+tags: ["Vue", "JavaScript"]
 ---
 
 ### DOM 使用

@@ -1,8 +1,8 @@
 ---
 title: "Taro 使用过程中遇到的坑"
-description: "暂无摘要"
+description: "记录 Taro 多端开发中踩过的坑：小程序样式与组件销毁限制、WebView 通信，以及 JS 浮点精度、fetch 中断与 cookie 携带等问题。"
 publishDate: 2019-08-30
-tags: ["Taro", "web"]
+tags: ["Taro"]
 ---
 
 ### Taro 简介

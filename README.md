@@ -34,7 +34,10 @@ npm run preview  # 预览构建产物
 
 ### 写新文章
 
-在 `src/content/post/<类别>/` 下新建 `.md` 文件即可，文章列表、标签页、搜索索引自动生成。
+1. 复制 [文章模板](templates/post.md) 到 `src/content/post/<类别>/<文章>.md`。现有类别：`tech/algorithm`、`tech/web`、`reading`、`writing`、`life`。
+2. 填写 front matter：`title`（最长 60 字符）、`description`（必填）、`publishDate`（`YYYY-MM-DD`）、`tags`（标签需在 `src/content/tag/` 有对应文件，新增标签请先建 tag 文件）。
+3. 用 Markdown 写正文；暂不发布可加 `draft: true`。
+4. 运行 `npm run build` 验证，通过后提交。文章列表、标签页、搜索索引自动生成。
 
 ### 部署
 

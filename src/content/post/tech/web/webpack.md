@@ -1,8 +1,8 @@
 ---
 title: "webpack 使用"
-description: "暂无摘要"
+description: "webpack 入门备忘：简述模块打包原理，并附一个通俗易懂的入门视频链接。"
 publishDate: 2020-01-10
-tags: ["webpack", "web"]
+tags: ["webpack"]
 ---
 
 ### wepback
